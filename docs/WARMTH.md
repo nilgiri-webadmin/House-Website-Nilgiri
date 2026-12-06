@@ -53,14 +53,23 @@ The website talks to the Sheet through a Google Apps Script web app. The script 
 
 ### First-time setup
 
-1. Open the Sheet as its owner and go to **Extensions → Apps Script**.
-2. Replace everything in `Code.gs` with [apps-script/warmth/Code.gs](../apps-script/warmth/Code.gs), and save.
-3. Click **Deploy → New deployment** and choose the type **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. It must not be "Anyone with Google account".
-4. Click **Deploy**, allow access when asked, and copy the **Web app URL** ending in `/exec`.
-5. In Vercel, add it as `WARMTH_APPS_SCRIPT_URL` for Production and Preview, then redeploy.
-6. Open `/api/warmth/centres` on the site. It should say `"source":"sheet"`. If it says `"none"`, the variable isn't set for that deployment.
+The live script is the project **Project Warmth bridge** at https://script.google.com, under the Sheet owner's account. These steps are for setting it up again.
 
-After changing the script, use **Deploy → Manage deployments → Edit → New version**. This keeps the same URL.
+1. As the Sheet's owner, create a project at https://script.google.com. Under **Project Settings → Script Properties**, add `SHEET_ID` with the Sheet's ID, the long part of its link between `/d/` and `/edit`.
+2. Replace everything in `Code.gs` with [apps-script/warmth/Code.gs](../apps-script/warmth/Code.gs), and save.
+3. In the editor's toolbar, choose the function `sendTestAlert` and click **Run**. Allow access when asked, and check that the test email arrives.
+4. Click **Deploy → New deployment** and choose the type **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. It must not be "Anyone with Google account".
+5. Click **Deploy** and copy the **Web app URL** ending in `/exec`.
+6. In Vercel, add it as `WARMTH_APPS_SCRIPT_URL` for Production and Preview, then redeploy.
+7. Open `/api/warmth/centres` on the site. It should say `"source":"sheet"`. If it says `"none"`, the variable isn't set for that deployment.
+
+After changing the script, use **Deploy → Manage deployments → Edit → New version**. This keeps the same URL. If the change needs a new Google permission, run `sendTestAlert` before deploying. Otherwise the form and the centre list stop working until someone allows it.
+
+### Email alerts
+
+Each new offer sends one email to the person who deployed the script. To alert other people too, add the script property `ALERT_EMAILS` with every address, separated by commas. Include the deployer's own address if they should still get it. This doesn't need a new deployment.
+
+Google limits how many emails an account can send a day. If the limit is reached, offers are still saved to the Sheet without an email.
 
 ### Other settings
 
