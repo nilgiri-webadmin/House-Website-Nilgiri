@@ -1,0 +1,152 @@
+/* Project Warmth: the form for offering a collection centre (/warmth/host).
+   Colours and buttons come from WarmthPage.css. */
+.wh-title {
+  font-size: clamp(2rem, 9vw, 3.5rem);
+}
+
+.warmth-page > .wh-form {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.wh-form fieldset {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--wm-border);
+  border-radius: var(--wm-radius);
+  background: var(--wm-surface);
+}
+
+.wh-form legend {
+  float: left; /* keeps the heading inside the box instead of on its border */
+  width: 100%;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.wh-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.wh-field > label,
+.wh-label {
+  font-weight: 600;
+  color: var(--wm-text);
+}
+
+.wh-optional {
+  font-weight: 400;
+  color: var(--wm-muted);
+}
+
+.wh-field input,
+.wh-field select,
+.wh-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: #1c1917;
+  color: #fff;
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px stops iOS zooming on focus */
+}
+
+.wh-field textarea {
+  resize: vertical;
+}
+
+.wh-form input:focus-visible,
+.wh-form select:focus-visible,
+.wh-form textarea:focus-visible,
+.wh-link:focus-visible {
+  outline: 3px solid var(--wm-amber-light);
+  outline-offset: 1px;
+}
+
+.wh-form [aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.wh-hint {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--wm-muted);
+}
+
+.wh-error {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.wh-link {
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: #fde68a;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.wh-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.wh-check input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  accent-color: var(--wm-amber);
+}
+
+.wh-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.warmth-page > .wh-done {
+  max-width: 640px;
+}
+
+.wh-done h1:focus {
+  outline: none;
+}
+
+@media (min-width: 560px) {
+  .wh-form fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wh-form legend,
+  .wh-wide {
+    grid-column: 1 / -1;
+  }
+
+  .wh-form > .wm-btn {
+    align-self: flex-start;
+  }
+}

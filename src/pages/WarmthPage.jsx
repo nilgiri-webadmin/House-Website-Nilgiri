@@ -17,7 +17,7 @@ import { useWarmthCentres } from '../hooks/useWarmthCentres';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { formatDay, locationMessages, nearestCity, requestLocation } from '../lib/warmth';
 import {
-  FallbackNotice,
+  HostCta,
   LoadError,
   PartnerStrip,
   PickupCta,
@@ -74,7 +74,7 @@ const WarmthPage = () => {
   useDocumentTitle('Project Warmth | Nilgiri House');
   const navigate = useNavigate();
   const location = useLocation();
-  const { status, centres, source, retry } = useWarmthCentres();
+  const { status, centres, retry } = useWarmthCentres();
   const [locating, setLocating] = useState(false);
   const [locationNote, setLocationNote] = useState('');
   const notice = location.state?.notice;
@@ -228,10 +228,10 @@ const WarmthPage = () => {
         <section className="wm-section" id="wm-cities" aria-labelledby="wm-cities-title">
           <h2 id="wm-cities-title" className="wm-h2">Find a centre in your city</h2>
           {status === 'error' && <LoadError onRetry={retry} />}
-          {source === 'fallback' && <FallbackNotice />}
           <CityGrid status={status} centres={centres} />
         </section>
 
+        <HostCta />
         <PickupCta />
 
         <section className="wm-section" aria-label="Share">

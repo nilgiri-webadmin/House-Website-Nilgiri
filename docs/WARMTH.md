@@ -1,81 +1,70 @@
-# Project Warmth: adding collection centres
+# Project Warmth: approving collection centres
 
-This guide is for city coordinators. You add centres to the Google Sheet, and the website shows them. You don't need a website login.
+This guide is for the people who review centres. Anyone can offer their home, housing society or another place at https://house-website-nilgiri.vercel.app/warmth/host. Each offer becomes a row in a private Google Sheet, and the website lists only the rows you approve. You don't need a website login.
 
-- All cities: https://house-website-nilgiri.vercel.app/warmth
-- Your city's page: `https://house-website-nilgiri.vercel.app/warmth/<city>`. For example, Kolkata is `/warmth/kolkata` and Bengaluru is `/warmth/bengaluru`.
+## Reviewing an offer
 
-## How to add a centre
+1. Open the **Centres** tab. New offers are at the bottom, marked **Pending**.
+2. Call the contact person to confirm the place, dates and hours.
+3. Fix any typos in the row.
+4. Set **Approval** to **Approved** or **Rejected**.
 
-Add one row per centre to the **Centres** tab. Don't change the header row (row 1) or the column order.
+An approved centre appears on its city's page in about 1–3 minutes. To take it down, change **Approval** back to Pending or Rejected. This takes about the same time.
 
-| Column | What to put in it | Required? |
-|---|---|---|
-| `city` | One of: Chennai, Bengaluru (or Bangalore), Mumbai, Hyderabad, Chandigarh, Kolkata, Delhi (or New Delhi), Lucknow, Patna | Yes |
-| `centre_name` | Name people will recognise, e.g. "Salt Lake Community Hall" | Yes, or fill in `address` |
-| `area` | Neighbourhood, e.g. "Salt Lake Sector 1" | |
-| `address` | Full address | Yes, or fill in `centre_name` |
-| `landmark` | e.g. "Opposite City Centre mall" | |
-| `pincode` | e.g. 700064 | |
-| `lat` | Latitude, e.g. 22.5868 (see below) | Recommended |
-| `lng` | Longitude, e.g. 88.4171 | Recommended |
-| `map_url` | A Google Maps link to the place, starting with `https://` | |
-| `open_from` | First day open, written as **YYYY-MM-DD**, e.g. 2026-12-06 | |
-| `open_to` | Last day open, e.g. 2026-12-12. The centre disappears from the site the day after this. | |
-| `timings` | e.g. "10 am – 6 pm" | |
-| `poc_name` | Contact person's name | |
-| `poc_phone` | Contact person's phone, e.g. +91 98xxx xxxxx | |
-| `show_contact` | `yes` to show the name and phone on the website. Anything else hides them. | |
-| `accepts_pickup` | `yes` if volunteers here can collect from donors' homes | |
-| `status` | `active` (default if empty), `full` (shown with a "Full" badge), or `closed` (hidden) | |
-| `notes` | One short line for donors, e.g. "Use the side gate" | |
+## The columns
 
-**Example row:**
+| Column | What it means |
+|---|---|
+| Approval | Pending, Approved or Rejected. Only Approved rows are on the website. |
+| Submitted at | When the offer came in (Indian time). |
+| City | One of the nine cities in the dropdown. |
+| Centre name, Area, Address, Landmark, Pincode | Shown on the website. |
+| Place type | Home, Housing society or Other. Not shown. |
+| Open from, Open to | Written as YYYY-MM-DD, such as 2026-12-06. A centre disappears the day after its last day. |
+| Timings, Notes | Shown on the website. |
+| Contact name, Contact phone | Shown only if **Show contact** is Yes. |
+| Show contact | Yes if this person agreed to have their name and number on the public website. **Don't change No to Yes without asking them.** |
+| Status | For approved centres. Active is open, Full adds a "Full" badge, and Closed hides the centre. |
+| Lat, Lng | The exact location, used for distances. See below. |
+| Map link | A Google Maps link for the Directions button. Optional. |
+| Accepts pickup | Yes adds an "Accepts pickup requests" badge. Optional. |
+| Review notes | For the team. Never shown. |
+| ID | Filled in by the form. Leave it alone. |
 
-| city | centre_name | area | address | landmark | pincode | lat | lng | map_url | open_from | open_to | timings | poc_name | poc_phone | show_contact | accepts_pickup | status | notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kolkata | Salt Lake Community Hall | Salt Lake Sector 1 | BD Block, Sector 1, Salt Lake | Opposite City Centre mall | 700064 | 22.5868 | 88.4171 | | 2026-12-06 | 2026-12-12 | 10 am – 6 pm | Asha | +91 98xxx xxxxx | yes | yes | active | Bring clothes in a bag |
+You can move columns or add your own, but don't rename these headers.
 
-Tips:
+**Adding a centre yourself:** type a new row with at least a city, name and address, and set Approval to Approved.
 
-- **Dates:** to stop Google Sheets changing how dates look, select the `open_from` and `open_to` columns and choose Format → Number → Plain text. Then type dates like 2026-12-06.
-- **Closing a centre:** set `status` to `closed` rather than deleting the row, so others can see what happened.
-- **Rows that don't show:** a row is skipped if its city isn't one of the nine above, or if it has neither a name nor an address.
+**Finding Lat and Lng:** in Google Maps, right-click the spot on a computer, or press and hold it on a phone. Copy the two numbers, such as `22.5868, 88.4171`. The first is Lat and the second is Lng.
 
-## Getting lat and lng from Google Maps
+## Keeping people's details safe
 
-These let the site show "≈ 2 km away" and sort centres by distance.
+The Sheet holds home addresses and phone numbers, including those of people you haven't approved.
 
-- **On a phone:** open Google Maps, then press and hold on the exact spot until a red pin drops. The coordinates appear in the search box at the top, e.g. `22.5868, 88.4171`. Tap them to copy.
-- **On a computer:** right-click the spot in Google Maps. The first line of the menu is the coordinates; click it to copy.
-
-Paste the first number into `lat` and the second into `lng`. If you paste both into `lat`, that works too.
-
-## Contact details need consent
-
-Set `show_contact` to `yes` **only if that person has agreed** to have their name and phone number shown on a public website. If you haven't asked, leave it blank. The website then never sends their details to visitors.
-
-The Sheet itself is still visible to anyone who has its published link, phone numbers included. So **don't share the published link**: only the web team needs it. Don't put anyone's personal details in the Sheet unless they're needed.
-
-## When changes appear
-
-Your edits usually appear on the website **within 5–10 minutes**. Google takes a few minutes to update the published copy, and the website re-reads it every 5 minutes. If a change hasn't appeared after 15 minutes, check the row against the tips above, then ask the web team.
-
-## Publishing the Sheet (one time, by whoever owns it)
-
-1. Open the Sheet and go to **File → Share → Publish to web**.
-2. Under **Link**, change "Entire document" to **only the Centres tab**.
-3. Change "Web page" to **Comma-separated values (.csv)**.
-4. Under "Published content and settings", make sure **Automatically republish when changes are made** is ticked.
-5. Click **Publish**, copy the link, and send it privately to the web team.
-
-**Never publish a tab with pickup requesters' details.** Requests come in through a Google Form. Keep its responses in a **separate spreadsheet**, not in this one. If they must live in this spreadsheet, check in step 2 that only the Centres tab is selected. "Entire document" would put every requester's name, address and phone number on the public link.
+- Share it only with reviewers, by email address. Under **Share → General access**, it must say **Restricted**. With "Anyone with the link", strangers could read it or approve themselves.
+- Never use **File → Share → Publish to web** on it.
+- Delete the rows when the drive is over.
 
 ---
 
-### For the web team
+## For the web team
 
-- Set `WARMTH_SHEET_CSV_URL` in Vercel (Production and Preview) to the published CSV link, then redeploy. Without it, the site shows a few clearly marked sample centres from `public/warmth/centres.sample.json`.
-- Dates, partners, donation rules, the pickup form link and the city list live in `src/data/warmth.js`. Adding a city also means adding its slug to `CITY_SLUGS` in `api/_handlers/warmth/centres.ts`.
-- Logos go in `public/warmth/` as `warmth-logo.png`, `sahara-logo.png` and `bhumi-logo.png`. Until they're added, the site shows text placeholders.
-- After the drive, set `promote: false` in `src/data/warmth.js` to remove the navbar link and the home-page banner.
+The website talks to the Sheet through a Google Apps Script web app. The script runs as the person who deploys it, so the Sheet can stay restricted. It returns approved rows only.
+
+### First-time setup
+
+1. Open the Sheet as its owner and go to **Extensions → Apps Script**.
+2. Replace everything in `Code.gs` with [apps-script/warmth/Code.gs](../apps-script/warmth/Code.gs), and save.
+3. Click **Deploy → New deployment** and choose the type **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. It must not be "Anyone with Google account".
+4. Click **Deploy**, allow access when asked, and copy the **Web app URL** ending in `/exec`.
+5. In Vercel, add it as `WARMTH_APPS_SCRIPT_URL` for Production and Preview, then redeploy.
+6. Open `/api/warmth/centres` on the site. It should say `"source":"sheet"`. If it says `"none"`, the variable isn't set for that deployment.
+
+After changing the script, use **Deploy → Manage deployments → Edit → New version**. This keeps the same URL.
+
+### Other settings
+
+- Dates, partners, donation rules and the city list are in `src/data/warmth.js`. Adding a city also means adding it to `api/_handlers/warmth/shared.ts`, to the script, and to the Sheet's City dropdown.
+- Logos go in `public/warmth/` as `warmth-logo.png`, `sahara-logo.png` and `bhumi-logo.png`. Missing ones show a placeholder.
+- To stop taking offers, set `acceptHosts: false` in `src/data/warmth.js`. Approved centres stay listed.
+- After the drive, also set `promote: false` there to remove the navbar link and home-page banner.

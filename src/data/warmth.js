@@ -1,5 +1,5 @@
 // Project Warmth — everything the team may change without touching components.
-// Centres themselves live in the Google Sheet (see docs/WARMTH.md), not here.
+// Centres themselves live in a private Google Sheet (see docs/WARMTH.md), not here.
 
 export const warmth = {
   // Set to false after the drive to hide the navbar item and the home-page banner.
@@ -36,6 +36,10 @@ export const warmth = {
     ],
   },
 
+  // Lets people offer their home or society as a centre at /warmth/host.
+  // Set to false to stop taking offers; approved centres stay listed.
+  acceptHosts: true,
+
   // Google Form for home pickup requests. Leave empty to hide the pickup section.
   pickupFormUrl: '',
 
@@ -44,7 +48,8 @@ export const warmth = {
 
   // slug is the URL (/warmth/<slug>) and must match the Sheet's city column.
   // lat/lng is the approximate city centre, used to pick the nearest city.
-  // Adding a city? Also add its slug to CITY_SLUGS in api/_handlers/warmth/centres.ts.
+  // Adding a city? Also add it to api/_handlers/warmth/shared.ts, to the Apps Script
+  // (apps-script/warmth/Code.gs) and to the Sheet's City dropdown.
   cities: [
     { slug: 'chennai', name: 'Chennai', lat: 13.0827, lng: 80.2707 },
     { slug: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946 },

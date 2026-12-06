@@ -18,13 +18,13 @@ import {
 } from '../lib/warmth';
 import CentreCard, { CentreCardSkeleton } from '../components/warmth/CentreCard';
 import ShareBar from '../components/warmth/ShareBar';
-import { FallbackNotice, LoadError, PickupCta } from '../components/warmth/WarmthBits';
+import { HostCta, LoadError, PickupCta } from '../components/warmth/WarmthBits';
 import './WarmthPage.css';
 
 const CityView = ({ city }) => {
   useDocumentTitle(`Project Warmth — ${city.name} | Nilgiri House`);
   const location = useLocation();
-  const { status, centres, source, retry } = useWarmthCentres();
+  const { status, centres, retry } = useWarmthCentres();
   const [query, setQuery] = useState('');
   // Set when the visitor arrived from "Find the nearest centre" on /warmth.
   const [userLocation, setUserLocation] = useState(location.state?.userLocation || null);
@@ -88,7 +88,6 @@ const CityView = ({ city }) => {
             </p>
           </div>
         )}
-        {source === 'fallback' && <FallbackNotice />}
 
         <div className="wm-controls">
           <div className="wm-toolbar">
@@ -152,8 +151,8 @@ const CityView = ({ city }) => {
               <MapPinOff size={28} aria-hidden="true" />
               <h2 className="wm-h2">Centres coming soon</h2>
               <p>
-                Volunteers in {city.name} are still adding collection centres. Check back in a day,
-                or share this page so friends can find it later.
+                No centre in {city.name} has been confirmed yet. Check back in a day, or share this page
+                so friends can find it later.
               </p>
             </div>
           )}
@@ -194,6 +193,7 @@ const CityView = ({ city }) => {
           )}
         </section>
 
+        <HostCta city={city} />
         <PickupCta cityName={city.name} />
 
         <section className="wm-section" aria-label="Share">

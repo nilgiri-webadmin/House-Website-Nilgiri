@@ -193,6 +193,11 @@ export default async function handler(
       return warmthCentresHandler(req, res);
     }
 
+    if (path === '/api/warmth/hosts') {
+      const { default: warmthHostsHandler } = await import('./_handlers/warmth/hosts');
+      return warmthHostsHandler(req, res);
+    }
+
     if (path === '/api/logs/log') {
       const { default: logHandler } = await import('./_handlers/logs/log');
       return logHandler(req, res);

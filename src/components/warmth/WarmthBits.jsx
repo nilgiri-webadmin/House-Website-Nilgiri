@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ExternalLink, Flame, HandHeart, RefreshCw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertTriangle, ExternalLink, Flame, HandHeart, HousePlus, RefreshCw } from 'lucide-react';
 import { warmth } from '../../data/warmth';
 
 // An <img> that turns into a text badge when the file is missing.
@@ -62,16 +63,6 @@ export const PartnerStrip = () => {
   );
 };
 
-export const FallbackNotice = () => (
-  <div className="wm-notice wm-notice-warn" role="status">
-    <AlertTriangle size={18} aria-hidden="true" />
-    <p>
-      The live list of centres couldn't be loaded, so the centres below are <strong>samples, not
-      real places</strong>. Please check back in a few minutes.
-    </p>
-  </div>
-);
-
 export const LoadError = ({ onRetry }) => (
   <div className="wm-notice wm-notice-error" role="alert">
     <AlertTriangle size={18} aria-hidden="true" />
@@ -103,6 +94,25 @@ export const PickupCta = ({ cityName }) => {
         Request a pickup <ExternalLink size={16} aria-hidden="true" />
         <span className="wm-sr-only"> (opens in a new tab)</span>
       </a>
+    </section>
+  );
+};
+
+export const HostCta = ({ city }) => {
+  if (!warmth.acceptHosts) return null;
+  return (
+    <section className="wm-pickup" aria-labelledby="wm-host-title">
+      <HousePlus size={28} aria-hidden="true" className="wm-pickup-icon" />
+      <div>
+        <h2 id="wm-host-title" className="wm-h2">Could your place be a centre?</h2>
+        <p>
+          Offer your home or housing society{city ? ` in ${city.name}` : ''} as a drop-off point. The team
+          reviews every offer before it is listed.
+        </p>
+      </div>
+      <Link to={`/warmth/host${city ? `?city=${city.slug}` : ''}`} className="wm-btn wm-btn-primary">
+        Host a centre
+      </Link>
     </section>
   );
 };
