@@ -188,6 +188,11 @@ export default async function handler(
       return contactHandler(req, res);
     }
 
+    if (path === '/api/warmth/centres') {
+      const { default: warmthCentresHandler } = await import('./_handlers/warmth/centres');
+      return warmthCentresHandler(req, res);
+    }
+
     if (path === '/api/logs/log') {
       const { default: logHandler } = await import('./_handlers/logs/log');
       return logHandler(req, res);
