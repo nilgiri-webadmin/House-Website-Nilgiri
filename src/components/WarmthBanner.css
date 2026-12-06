@@ -1,0 +1,107 @@
+/* Project Warmth home-page banner: a slim bar fixed to the bottom of the screen. */
+.warmth-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 8; /* below the navbar (9) and the mobile menu (10) */
+  width: calc(100% - 24px);
+  max-width: 620px;
+  display: flex;
+  align-items: stretch;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(28, 20, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 158, 11, 0.18);
+  font-family: var(--font-body);
+}
+
+.warmth-banner-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.5rem 0.55rem 1rem;
+  color: #f5f5f4;
+  text-decoration: none;
+  border-radius: 999px 0 0 999px;
+}
+
+.warmth-banner-link:focus-visible,
+.warmth-banner-close:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.warmth-banner-icon {
+  flex-shrink: 0;
+  color: #fbbf24;
+}
+
+.warmth-banner-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.warmth-banner-text strong {
+  font-size: 0.9rem;
+  color: #fde68a;
+}
+
+.warmth-banner-text span {
+  font-size: 0.78rem;
+  color: #d6d3d1;
+}
+
+.warmth-banner-cta {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1c1917;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.warmth-banner-link:hover .warmth-banner-cta {
+  background: #fbbf24;
+}
+
+.warmth-banner-close {
+  flex-shrink: 0;
+  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #d6d3d1;
+  cursor: pointer;
+  border-radius: 0 999px 999px 0;
+}
+
+.warmth-banner-close:hover {
+  color: #fff;
+}
+
+@media (max-width: 380px) {
+  .warmth-banner-cta {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .warmth-banner-link {
+    gap: 0.5rem;
+    padding-left: 0.8rem;
+  }
+}

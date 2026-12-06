@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Menu, X, MessageCircle } from 'lucide-react';
+import { ChevronDown, Menu, X, MessageCircle, Flame } from 'lucide-react';
+import { warmth } from '../data/warmth';
 import './Navbar.css';
 
 const NavDropdown = ({ label, items }) => {
@@ -78,12 +79,18 @@ const Navbar = () => {
                     </Link>
 
                     {/* Desktop Links */}
-                    <div className="navbar-links-desktop">
+                    <div className={`navbar-links-desktop ${warmth.promote ? 'with-warmth' : ''}`}>
                         <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Home</Link>
                         <Link to="/council" className={location.pathname === '/council' ? 'active' : ''}>Council</Link>
                         <Link to="/events" className={location.pathname === '/events' ? 'active' : ''}>Events</Link>
                         <Link to="/meetups" className={location.pathname === '/meetups' ? 'active' : ''}>Meetups</Link>
                         <NavDropdown label="Students" items={studentItems} />
+                        {/* Project Warmth drive: turn off with `promote` in src/data/warmth.js */}
+                        {warmth.promote && (
+                            <Link to="/warmth" className={`nav-warmth ${location.pathname.startsWith('/warmth') ? 'active' : ''}`}>
+                                Project Warmth
+                            </Link>
+                        )}
                     </div>
 
                     {/* Actions */}
@@ -116,6 +123,11 @@ const Navbar = () => {
                             </div>
                             <div className="mobile-menu-links">
                                 <Link to="/" onClick={() => setMobileOpen(false)}>HOME</Link>
+                                {warmth.promote && (
+                                    <Link to="/warmth" className="mobile-nav-warmth" onClick={() => setMobileOpen(false)}>
+                                        <Flame size={16} aria-hidden="true" /> PROJECT WARMTH
+                                    </Link>
+                                )}
                                 <Link to="/council" onClick={() => setMobileOpen(false)}>COUNCIL</Link>
                                 <Link to="/events" onClick={() => setMobileOpen(false)}>EVENTS</Link>
                                 <Link to="/meetups" onClick={() => setMobileOpen(false)}>MEETUPS</Link>

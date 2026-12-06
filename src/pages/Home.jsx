@@ -8,11 +8,15 @@ import Meetups from '../components/Meetups';
 import Achievements from '../components/Achievements';
 import VideoFeed from '../components/VideoFeed';
 import JoinWhatsApp from '../components/JoinWhatsApp';
+import WarmthBanner from '../components/WarmthBanner';
 
 const Home = () => {
     return (
         <div className="bg-black">
             <Hero />
+
+            {/* Project Warmth drive banner: remove this line after the drive */}
+            <WarmthBanner />
 
             {/* Field-journal sketchbook — know more about the Nilgiri forest */}
             <Sketchbook />
