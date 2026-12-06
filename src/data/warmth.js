@@ -14,7 +14,7 @@ export const warmth = {
   logo: { src: '/warmth/warmth-logo.png', alt: 'Project Warmth logo' },
   partners: [
     { name: 'Nilgiri', role: 'House', logo: '/nilgiri.webp' },
-    { name: 'Sahara', role: 'House', logo: '/warmth/sahara-logo.png' },
+    { name: 'Sahara', role: 'Welfare Society', logo: '/warmth/sahara-logo.png' },
     { name: 'Bhumi', role: 'NGO partner', logo: '/warmth/bhumi-logo.png' },
   ],
 
