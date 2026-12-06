@@ -54,12 +54,14 @@ const CityGrid = ({ status, centres }) => {
           <li key={city.slug}>
             <Link to={`/warmth/${city.slug}`} className="wm-city-card">
               <span className="wm-city-name">{city.name}</span>
-              {label === null ? (
-                <span className="wm-skel wm-skel-count" aria-label="Loading centre count" />
-              ) : (
-                <span className={`wm-city-count ${count.active > 0 ? 'has-centres' : ''}`}>{label}</span>
-              )}
-              <ArrowRight size={18} className="wm-city-arrow" aria-hidden="true" />
+              <span className="wm-city-meta">
+                {label === null ? (
+                  <span className="wm-skel wm-skel-count" aria-label="Loading centre count" />
+                ) : (
+                  <span className={`wm-city-count ${count.active > 0 ? 'has-centres' : ''}`}>{label}</span>
+                )}
+                <ArrowRight size={18} className="wm-city-arrow" aria-hidden="true" />
+              </span>
             </Link>
           </li>
         );

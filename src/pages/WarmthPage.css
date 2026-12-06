@@ -463,13 +463,13 @@
 }
 
 .wm-city-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  justify-content: space-between;
+  gap: 0.5rem;
   height: 100%;
   min-height: 92px;
-  padding: 1rem 2.2rem 1rem 1rem;
+  padding: 1rem 0.9rem;
   border-radius: var(--wm-radius);
   border: 1px solid var(--wm-border);
   background: var(--wm-surface);
@@ -486,9 +486,15 @@
 .wm-city-name {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 4.2vw, 1.05rem);
   color: #fff;
-  overflow-wrap: anywhere;
+}
+
+.wm-city-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem;
 }
 
 .wm-city-count {
@@ -503,9 +509,7 @@
 }
 
 .wm-city-arrow {
-  position: absolute;
-  top: 1rem;
-  right: 0.85rem;
+  flex-shrink: 0;
   color: var(--wm-amber-light);
 }
 
