@@ -1,12 +1,13 @@
 /**
  * Project Warmth: the bridge between the website and the private "Centres" Sheet.
  *
- *   POST  saves an offer to host a collection centre as a new row, marked Pending.
+ *   POST  saves an offer to host a collection centre as a new row, marked Pending,
+ *         and emails the reviewers.
  *   GET   returns only the rows a reviewer has marked Approved.
  *
- * This is a copy for reference. The live code is in the Sheet itself, under
- * Extensions > Apps Script, and has to be pasted and redeployed there after a
- * change. Setup steps are in docs/WARMTH.md.
+ * This is a copy for reference. The live code is in the Sheet owner's Apps
+ * Script project ("Project Warmth bridge" at script.google.com), and has to be
+ * pasted and redeployed there after a change. Setup steps are in docs/WARMTH.md.
  *
  * Deploy as a web app that executes as you, with access for anyone. The Sheet
  * stays private: pending and rejected rows, review notes, and contact details
@@ -75,6 +76,7 @@ function saveOffer_(input) {
   if (input.consent !== true) throw new Error('Missing consent');
   offer.show_contact = offer.show_contact === 'Yes' ? 'Yes' : 'No';
 
+  var rowNumber;
   // One at a time, so two people submitting together can't write to the same row.
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -95,20 +97,59 @@ function saveOffer_(input) {
     offer.id = Utilities.getUuid().slice(0, 8);
 
     var values = table.keys.map(function (key) { return offer[key] || ''; });
+    rowNumber = table.sheet.getLastRow() + 1;
     table.sheet
-      .getRange(table.sheet.getLastRow() + 1, 1, 1, values.length)
+      .getRange(rowNumber, 1, 1, values.length)
       .setNumberFormat('@') // plain text, so Sheets doesn't turn values into dates or numbers
       .setValues([values]);
     SpreadsheetApp.flush();
-    return { saved: true };
   } finally {
     lock.releaseLock();
   }
+
+  // The offer is already saved, so a failed email must not look like a failed form.
+  try {
+    sendAlert_(offer, rowNumber);
+  } catch (error) {
+    console.error(error);
+  }
+  return { saved: true };
+}
+
+// Goes to the person who deployed this script, or to the addresses in the script
+// property ALERT_EMAILS, separated by commas. Leaves out the host's name, phone and
+// address, which stay in the Sheet.
+function sendAlert_(offer, rowNumber) {
+  var spreadsheet = spreadsheet_();
+  var link = spreadsheet.getUrl() + '#gid=' + spreadsheet.getSheetByName(TAB_NAME).getSheetId() +
+    '&range=A' + rowNumber;
+  MailApp.sendEmail({
+    to: PropertiesService.getScriptProperties().getProperty('ALERT_EMAILS') ||
+      Session.getEffectiveUser().getEmail(),
+    subject: 'Project Warmth: new centre offer in ' + offer.city,
+    name: 'Project Warmth',
+    body: [
+      'Someone has offered to host a collection centre.',
+      '',
+      'Centre: ' + offer.centre_name,
+      'Type: ' + (offer.place_type || 'Not given'),
+      'Area: ' + (offer.area ? offer.area + ', ' : '') + offer.city,
+      'Open: ' + (offer.open_from || '?') + ' to ' + (offer.open_to || '?'),
+      '',
+      'It stays off the website until you set Approval to Approved. Review it in row ' + rowNumber + ':',
+      link
+    ].join('\n')
+  });
+}
+
+// Run this from the Apps Script editor to allow sending email and check that it arrives.
+function sendTestAlert() {
+  sendAlert_({ city: 'Kolkata', centre_name: 'Test alert, not a real offer', place_type: 'Other' }, 1);
 }
 
 // Reads the tab by header name, so columns can be reordered or added freely.
 function readTable_() {
-  var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  var spreadsheet = spreadsheet_();
   var sheet = spreadsheet.getSheetByName(TAB_NAME);
   if (!sheet) throw new Error('The Sheet has no "' + TAB_NAME + '" tab');
 
@@ -132,6 +173,17 @@ function readTable_() {
     return row;
   });
   return { sheet: sheet, keys: keys, rows: rows };
+}
+
+// The Sheet this script is attached to. If it was created on its own at
+// script.google.com instead (Extensions > Apps Script can fail when several
+// Google accounts are signed in), set the Sheet's ID as the script property
+// SHEET_ID under Project Settings > Script Properties.
+function spreadsheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var spreadsheet = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!spreadsheet) throw new Error('No Sheet: set the SHEET_ID script property');
+  return spreadsheet;
 }
 
 // One line of text that Sheets can't read as a formula.
