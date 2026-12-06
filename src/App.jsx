@@ -29,6 +29,7 @@ import AdminContacts from './pages/admin/AdminContacts';
 import AdminContributors from './pages/admin/AdminContributors';
 import WarmthPage from './pages/WarmthPage';
 import WarmthCityPage from './pages/WarmthCityPage';
+import WarmthHostPage from './pages/WarmthHostPage';
 import './App.css';
 
 const ScrollToTop = () => {
@@ -84,6 +85,7 @@ const AppContent = () => {
         <Route path="/contributors" element={<ContributorsPage />} />
         <Route path="/contributors/:id" element={<ContributorDetailPage />} />
         <Route path="/warmth" element={<WarmthPage />} />
+        <Route path="/warmth/host" element={<WarmthHostPage />} />
         <Route path="/warmth/:city" element={<WarmthCityPage />} />
         <Route path="/login" element={<Login />} />
 

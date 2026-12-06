@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import client from '../api/client';
 
 // One request shared by the overview and city pages, reused for 5 minutes
-// (the API caches the Sheet for the same time).
+// so moving between pages doesn't fetch it again.
 const MAX_AGE_MS = 5 * 60 * 1000;
 let cached = null;
 let inflight = null;
@@ -14,14 +14,10 @@ function freshData() {
 function load() {
   if (!inflight) {
     inflight = client
-      .get('/warmth/centres', { timeout: 15000 })
+      .get('/warmth/centres', { timeout: 20000 })
       .then((res) => {
         const body = res.data || {};
-        const data = {
-          centres: Array.isArray(body.centres) ? body.centres : [],
-          source: body.source === 'fallback' ? 'fallback' : 'sheet',
-          updatedAt: body.updatedAt || null,
-        };
+        const data = { centres: Array.isArray(body.centres) ? body.centres : [] };
         cached = { data, at: Date.now() };
         return data;
       })
@@ -59,8 +55,6 @@ export function useWarmthCentres() {
   return {
     status: state.status,
     centres: state.data?.centres || [],
-    source: state.data?.source || null,
-    updatedAt: state.data?.updatedAt || null,
     retry,
   };
 }
